@@ -1,0 +1,18 @@
+src/
+├── main.rs              — entry point and module declarations
+├── theme.rs             — dark theme
+├── event.rs             — enum for background thread events
+├── utils.rs             — pure helper functions (percentages, human-readable sizes)
+├── file_tree.rs         — TreeNode + tree construction/rendering
+├── verify.rs            — SHA-1 integrity verification (background thread)
+├── app/
+│   ├── mod.rs           — App struct, TorrentEntry, FileSelectState, central application state
+│   ├── torrents.rs      — torrent operations (add/pause/delete/magnet/verify)
+│   ├── trackers.rs      — tracker discovery, parsing, and application
+│   └── file_select.rs   — state and confirmation for the file selection window
+└── ui/
+├── mod.rs           — eframe::App implementation (layout + main loop)
+├── windows.rs       — windows (magnet, tracker, file_select)
+├── torrent_table.rs — main torrent table
+├── file_list.rs     — list of files for the selected torrent
+└── verification.rs  — label for verification results
