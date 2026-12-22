@@ -13,6 +13,7 @@ BitTorrent client written in Rust
 - Add network/VPN interface binding to prevent IP leaks.
 - Fix a bug where unselected files start downloading after the selected file finishes.
 - Fix a bug where unselected files are created as 0-byte placeholders in the output directory.
+- "downloads" folder is created automatically when the program is opened.
 
 # Credits
 BitTorrent engine provided by librqbit.
