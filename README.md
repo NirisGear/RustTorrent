@@ -1,6 +1,19 @@
 # RustTorrent
 BitTorrent client written in Rust
 
+> **Status:** This project is still under active development. Features, UI layout, and behavior may change frequently, and some bugs are still being addressed.
+
+## Roadmap / Known Issues
+- Improve the UI.
+- Add a **Settings** menu.
+- Display peers for the active/selected torrent.
+- Register as the default client for `.torrent` files and handle `magnet:` links from browsers.
+- Persist session state, resume data, and download history.
+- Add download and upload speed limits.
+- Add network/VPN interface binding to prevent IP leaks.
+- Fix a bug where unselected files start downloading after the selected file finishes.
+- Fix a bug where unselected files are created as 0-byte placeholders in the output directory.
+
 Credits
 BitTorrent engine provided by librqbit.
 
