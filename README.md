@@ -1,9 +1,11 @@
 # RustTorrent
+
 BitTorrent client written in Rust
 
 > **Status:** This project is still under active development. Features, UI layout, and behavior may change frequently, and some bugs are still being addressed.
 
 ## Roadmap / Known Issues
+
 - Improve the UI.
 - Add a **Settings** menu.
 - Display peers for the active/selected torrent.
@@ -15,6 +17,7 @@ BitTorrent client written in Rust
 - Fix a bug where unselected files are created as 0-byte placeholders in the output directory.
 
 # Credits
+
 BitTorrent engine provided by librqbit.
 
 GUI framework provided by eframe and egui.
@@ -22,5 +25,10 @@ GUI framework provided by eframe and egui.
 Async runtime, networking, dialogs, hashing, and encoding provided by tokio, reqwest, rfd, sha1, and urlencoding.
 
 # Disclaimer
+
 This is an unofficial, community project. It is not affiliated with, endorsed by, or sponsored by the authors of librqbit, egui, or the BitTorrent specification maintainers.
 All trademarks are the property of their respective owners.
+
+## License
+
+This project is licensed under the MIT License.
