@@ -37,7 +37,6 @@ impl App {
                         TorrentStatsState::Error => "Error",
                     };
                     let pct = percent(stats.progress_bytes, stats.total_bytes);
-                    // Apesar do nome, `mbps` do librqbit é medido em MiB/s.
                     let download = stats
                         .live
                         .as_ref()

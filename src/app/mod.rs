@@ -39,7 +39,6 @@ pub(crate) struct App {
     pub(crate) events_tx: Sender<Event>,
     pub(crate) events_rx: Receiver<Event>,
 
-    // Estado da UI
     pub(crate) magnet_input: String,
     pub(crate) show_magnet_window: bool,
     pub(crate) show_tracker_window: bool,
@@ -67,8 +66,6 @@ impl App {
     }
 
     fn with_session(output_dir: PathBuf, opts: SessionOptions) -> Result<Self, String> {
-        // Do not create the downloads folder at startup.
-        // It is created only when the first torrent is actually added.
         let runtime = Runtime::new().map_err(|e| format!("Tokio runtime error: {e}"))?;
         let session = runtime
             .block_on(Session::new_with_opts(output_dir, opts))
@@ -99,7 +96,6 @@ impl App {
         })
     }
 
-    /// Executa uma tarefa Tokio sem bloquear a UI.
     pub(crate) fn spawn(
         &self,
         ctx: &egui::Context,
@@ -173,7 +169,6 @@ impl App {
             })
             .collect()
         });
-        // A sessão usa um HashMap; ordenar evita que linhas mudem de posição.
         list.sort_by_key(|t| t.id);
         self.torrents = list;
     }

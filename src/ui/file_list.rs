@@ -55,7 +55,6 @@ impl App {
                                 ui.label(human_bytes(len));
                                 ui.label(format!("{:.1}%", percent(progress, len)));
                             } else {
-                                // Unselected files: never show misleading progress.
                                 ui.weak(&name);
                                 ui.weak(human_bytes(len));
                                 ui.weak("Skipped");

@@ -10,14 +10,11 @@ use eframe::egui;
 use crate::app::App;
 
 impl eframe::App for App {
-    // Trabalho de fundo: também roda com a janela escondida ou minimizada.
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.handle_events(ctx);
         self.refresh_torrents();
-        // Sem isso, a UI só atualiza quando o mouse se move.
         ctx.request_repaint_after(Duration::from_millis(500));
 
-        // Atualiza trackers a cada 30 minutos.
         if !self.tracker_busy && Instant::now() >= self.next_tracker_fetch {
             self.fetch_trackers(ctx);
         }

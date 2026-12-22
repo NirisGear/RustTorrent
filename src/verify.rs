@@ -3,8 +3,6 @@ use std::io::{Read, Seek, SeekFrom};
 use librqbit::ManagedTorrent;
 use sha1::{Digest, Sha1};
 
-/// Retorna (peças verificadas, peças ausentes/corrompidas).
-/// Considera apenas peças pertencentes a arquivos selecionados.
 pub(crate) fn verify_integrity(handle: &ManagedTorrent) -> Result<(usize, usize), String> {
     let metadata = handle
         .with_metadata(Clone::clone)

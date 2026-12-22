@@ -12,7 +12,6 @@ const MAGNET_TIMEOUT: Duration = Duration::from_secs(120);
 
 impl App {
     pub(crate) fn add_magnet(&mut self, ctx: &egui::Context, magnet: &str) {
-        // Acrescenta os trackers atuais para ajudar a resolver o magnet.
         let mut url = magnet.to_string();
         for tr in &self.trackers {
             url.push_str(&format!("&tr={}", urlencoding::encode(tr)));
@@ -114,7 +113,6 @@ impl App {
         self.verify_result = None;
         self.status_message = "Verifying data integrity...".into();
 
-        // Thread separada: ler tudo e calcular SHA-1 pode levar minutos.
         std::thread::spawn(move || {
             let result = verify_integrity(&handle);
             let _ = tx.send(Event::Verified(id, result));

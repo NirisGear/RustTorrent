@@ -28,7 +28,6 @@ impl App {
             return;
         };
 
-        // Create the output folder only when the user confirms a download.
         if let Err(e) = std::fs::create_dir_all(&state.output_folder) {
             self.status_message = format!("Could not create the downloads folder: {e}");
             return;
@@ -41,8 +40,6 @@ impl App {
         checked_files.sort_unstable();
         checked_files.dedup();
 
-        // Explicit selection so unselected files are never requested.
-        // Padding files stay outside the tree and are handled internally.
         let only_files = Some(checked_files);
 
         let opts = AddTorrentOptions {
@@ -50,7 +47,6 @@ impl App {
             only_files,
             output_folder: Some(state.output_folder.to_string_lossy().into_owned()),
             overwrite: true,
-            // Private torrents must not receive the public tracker list.
             trackers: (!state.private && !self.trackers.is_empty()).then(|| self.trackers.clone()),
             ..Default::default()
         };

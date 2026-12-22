@@ -60,7 +60,6 @@ impl TreeNode {
 pub(crate) fn build_file_tree(info: &ValidatedTorrentMetaV1Info<ByteBufOwned>) -> Vec<TreeNode> {
     let mut root = TreeNode::new(String::new(), true, 0, None);
     for (idx, file) in info.iter_file_details().enumerate() {
-        // Arquivos de padding (BEP 47) não são relevantes para o usuário.
         if file.attrs().padding {
             continue;
         }

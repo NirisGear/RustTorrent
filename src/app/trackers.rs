@@ -15,8 +15,6 @@ impl App {
             return;
         };
         self.tracker_busy = true;
-        // Agenda a próxima tentativa agora, para que falhas não sejam
-        // refeitas a cada frame.
         self.next_tracker_fetch = Instant::now() + TRACKER_INTERVAL;
         self.status_message = "Fetching trackers...".into();
 
@@ -46,9 +44,6 @@ impl App {
         });
     }
 
-    /// librqbit não permite alterar trackers de um torrent ativo: precisa ser
-    /// removido (sem apagar arquivos) e adicionado de novo, preservando pasta,
-    /// seleção de arquivos e ID.
     pub(crate) fn apply_trackers_to_existing(&mut self, ctx: &egui::Context) {
         self.refresh_torrents();
         let mut jobs = Vec::new();
@@ -77,7 +72,7 @@ impl App {
             let mut all = old.clone();
             all.extend(self.trackers.iter().cloned());
             if all.len() == old.len() {
-                continue; // Nenhum tracker novo para este torrent.
+                continue;
             }
             let opts = |trackers: BTreeSet<String>| AddTorrentOptions {
                 only_files: t.handle.only_files(),
@@ -101,7 +96,6 @@ impl App {
                 let add = librqbit::AddTorrent::from_bytes(bytes.clone());
                 if let Err(e) = session.add_torrent(add, Some(new_opts)).await {
                     errors.push(format!("Torrent {id}: {e:#}"));
-                    // Tenta restaurar a configuração anterior.
                     let add = librqbit::AddTorrent::from_bytes(bytes);
                     if let Err(e) = session.add_torrent(add, Some(old_opts)).await {
                         errors.push(format!("Torrent {id} could not be restored: {e:#}"));
